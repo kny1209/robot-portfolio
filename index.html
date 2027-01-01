@@ -189,6 +189,7 @@ body.film .im{visibility:hidden!important}body.film #dim{opacity:0!important}
 #big{overflow:auto}#big img{width:auto;max-width:none;height:56vh}#big button{position:sticky;left:0}}
 .im .qa{display:block}.stp button{margin:0!important}.im figure,.im figure img{background:#050607}
 @media(max-width:760px){.im figure{height:min(var(--mh,300px),calc((100vw - 24px)/var(--ar,1.8)))}}
+#board .bt1 button,#board .bt1 input{pointer-events:auto!important}#board .bt1 button:hover{background:#fff}#board .bt2 .z:disabled{opacity:.4!important;cursor:default!important;background:none!important}
 /* ruler, copy button, canvas */
 #ruler{position:fixed;z-index:3;left:max(14px,env(safe-area-inset-left,0px));top:21vh;height:52vh;width:26px;cursor:ns-resize;touch-action:none;filter:drop-shadow(0 0 3px #000a)}
 #ruler::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:#ffffff66}
@@ -2149,10 +2150,10 @@ cp.onclick=async()=>{const t=mail.firstChild.textContent.trim();let ok=1;try{awa
 const board=el('dialog','',document.body);board.id='board';board.setAttribute('aria-label','프로젝트 전체 보기');
 const pan=el('div','',board);pan.id='pan';const sheet=el('div','',pan),top1=el('div','bt1',board),low=el('div','bt2',board);
 const q=el('input','',top1);q.type='search';q.placeholder='사례나 기술 이름 검색';q.setAttribute('aria-label','사례 검색');const cnt=el('output','',top1),shut=btn('닫기',top1);
-let hits=[],kind='',X=0,Y=0,s=1,bw=0,bh=0,cards=[];const CW=320,CH=286,GX=36,GY=54;
+let fresh=0,home='',hits=[],kind='',X=0,Y=0,s=1,bw=0,bh=0,cards=[];const CW=320,CH=286,GX=36,GY=54;
 const fs=[['','전체'],...Object.keys(HUE).map(z=>[z,PN[z]])].map(([z,n])=>{const b=btn(n,low);b.onclick=()=>{kind=z;q.value='';lay()};b.z=z;return b});
 el('s','',low);const zo=btn('−',low,'z','축소'),zi=btn('+',low,'z','확대'),z0=btn('처음 위치',low,'z');
-const lim=()=>{const W=innerWidth,H=innerHeight,p=(v,size,view,a,b)=>size*s+a+b<=view?a+(view-a-b-size*s)/2:Math.min(a,Math.max(view-b-size*s,v));X=p(X,bw,W,24,24);Y=p(Y,bh,H,76,84);sheet.style.transform=`translate(${X}px,${Y}px) scale(${s})`;pan.style.backgroundSize=`${56*s}px ${56*s}px`;pan.style.backgroundPosition=`${X}px ${Y}px`};
+const lim=()=>{const W=innerWidth,H=innerHeight,p=(v,size,view,a,b)=>size*s+a+b<=view?a+(view-a-b-size*s)/2:Math.min(a,Math.max(view-b-size*s,v));X=p(X,bw,W,24,24);Y=p(Y,bh,H,76,84);sheet.style.transform=`translate(${X}px,${Y}px) scale(${s})`;pan.style.backgroundSize=`${56*s}px ${56*s}px`;pan.style.backgroundPosition=`${X}px ${Y}px`;const k=[X,Y,s].map(v=>v.toFixed(2)).join();if(fresh)home=k;z0.disabled=k===home&&!kind&&!q.value};
 const zoom=(k,x=innerWidth/2,y=innerHeight/2)=>{const n=Math.min(1.5,Math.max(.4,s*k));X=x-(x-X)*n/s;Y=y-(y-Y)*n/s;s=n;lim()};
 function make(){cards=CARDS.map(([id,z,t,res,href])=>{const ov=!/#/.test(href),e=el('a','pc'+(ov?' o':''),sheet);e.href=href;e.draggable=false;e.style.setProperty('--c',HUE[z]);
   const th=el('div','th',e),i=el('img','',th);i.src='cards/'+id+'.webp';i.alt='';
@@ -2163,9 +2164,9 @@ function lay(){const w=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean)
  cards.forEach(c=>c.e.hidden=!on.includes(c));cards.forEach(c=>c.e.style.display=on.includes(c)?'':'none');cnt.textContent=on.length?on.length+'개':'맞는 사례가 없습니다';const all=!kind&&!w.length,phone=innerWidth<=760;bw=bh=0;s=phone?.86:all?.82:1;
  const cols=Math.max(1,Math.min(on.length,Math.floor((innerWidth-48+GX)/(CW+GX)))),n={};
  on.forEach((c,j)=>{let x,y;if(all&&!phone){const r=Object.keys(HUE).indexOf(c.z),k=n[c.z]=(n[c.z]??-1)+1;x=k*(CW+GX)+r%2*90;y=r*(CH+GY)}else{x=j%cols*(CW+GX);y=Math.floor(j/cols)*(CH+GX)}
-  c.e.x=x;c.e.y0=y;c.e.style.left=x+'px';c.e.style.top=y+'px';bw=Math.max(bw,x+CW);bh=Math.max(bh,y+CH)});X=24;Y=76;lim()}
+  c.e.x=x;c.e.y0=y;c.e.style.left=x+'px';c.e.style.top=y+'px';bw=Math.max(bw,x+CW);bh=Math.max(bh,y+CH)});X=24;Y=76;fresh=!kind&&!w.length;lim();fresh=0}
 const show=f=>{if(big.open)return;stop();if(!cards.length)make();if(!board.open){board.showModal();q.value='';kind='';lay()}f?q.focus():shut.focus()};
-brd.onclick=()=>show(innerWidth>760);shut.onclick=()=>board.close();q.oninput=()=>{kind='';lay()};zo.onclick=()=>zoom(1/1.2);zi.onclick=()=>zoom(1.2);z0.onclick=lay;
+brd.onclick=()=>show(innerWidth>760);shut.onclick=()=>board.close();q.oninput=()=>{kind='';lay()};zo.onclick=()=>zoom(1/1.2);zi.onclick=()=>zoom(1.2);z0.onclick=()=>{kind='';q.value='';lay()};
 q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const c=hits[0];if(c&&q.value.trim()){moved=0;c.e.click()}}};
 board.addEventListener('keydown',e=>{if(/^Arrow/.test(e.key)&&e.target!==q){const d={ArrowLeft:[90,0],ArrowRight:[-90,0],ArrowUp:[0,90],ArrowDown:[0,-90]}[e.key];X+=d[0];Y+=d[1];lim();e.preventDefault()}if(!((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'))e.stopPropagation()});
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();show(1)}});
