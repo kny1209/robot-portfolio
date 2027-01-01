@@ -2,7 +2,12 @@
 
 https://kny1209.github.io/robot-portfolio/
 
-스크롤하면 로봇이 3D 장면을 주행하며 네 프로젝트의 실제 구현 결과와 문제 해결 과정을 보여줍니다.
+첫 화면에서 프로젝트를 고르거나, 스크롤로 로봇을 따라가며 3D 장면과 문제 해결 사례를 볼 수 있습니다.
 
-- AUTO VALET BOT · APPLE CARE · AUTO-DUMP-BOT · UNDER-GUARD
+- [AUTO VALET BOT](https://kny1209.github.io/robot-portfolio/projects/auto-valet-bot.html)
+- [APPLE CARE](https://kny1209.github.io/robot-portfolio/projects/apple-care.html)
+- [AUTO-DUMP-BOT](https://kny1209.github.io/robot-portfolio/projects/auto-dump-bot.html)
+- [UNDER-GUARD](https://kny1209.github.io/robot-portfolio/projects/under-guard.html)
 - 원본 자료: https://github.com/kny1209/portfolio
+
+PC에서 직접 열 때는 `index.html`을 엽니다.
